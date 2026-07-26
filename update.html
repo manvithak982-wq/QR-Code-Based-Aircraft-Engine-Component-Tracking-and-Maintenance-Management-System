@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Update Component</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        ✈  Aircraft Engine Tracking System
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/dashboard">🏠 Dashboard</a>
+        <a href="/display">📋 Components</a>
+        <a href="/search">🔍 Search</a>
+        <a href="/logout">🚪 Logout</a>
+
+    </div>
+
+</div>
+
+<div class="update-container">
+
+<h1>🛠 Update Aircraft Engine Component</h1>
+
+<form action="/update" method="POST">
+
+<label>🆔 Component ID</label>
+
+<input
+type="text"
+name="component_id"
+value="{{ component[0] }}"
+readonly>
+
+<label>⚙ Component Name</label>
+
+<input
+type="text"
+value="{{ component[1] }}"
+readonly>
+
+<label>✈ Engine Number</label>
+
+<input
+type="text"
+value="{{ component[2] }}"
+readonly>
+
+<label>🛩 Aircraft Model</label>
+
+<input
+type="text"
+value="{{ component[3] }}"
+readonly>
+
+<label>🔧 Maintenance Status</label>
+
+<select
+name="maintenance_status"
+required>
+
+<option {% if component[5]=='Operational' %}selected{% endif %}>
+Operational
+</option>
+
+<option {% if component[5]=='Under Maintenance' %}selected{% endif %}>
+Under Maintenance
+</option>
+
+<option {% if component[5]=='Inspection Due' %}selected{% endif %}>
+Inspection Due
+</option>
+
+<option {% if component[5]=='Service Completed' %}selected{% endif %}>
+Service Completed
+</option>
+
+</select>
+
+<label>📅 Next Service Date</label>
+
+<input
+type="date"
+name="next_service"
+value="{{ component[6] }}"
+required>
+
+<label>📝 Remarks</label>
+
+<textarea
+name="remarks"
+rows="4">{{ component[7] }}</textarea>
+
+<input
+type="submit"
+value="💾 Update Component">
+
+</form>
+
+<br>
+
+<div style="text-align:center;">
+
+<a href="/display" class="back-btn">
+
+⬅ Back to Components
+
+</a>
+
+</div>
+
+</div>
+
+<footer>
+
+
+</footer>
+
+</body>
+
+</html>

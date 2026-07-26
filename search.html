@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Search Component</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        ✈  Aircraft Engine Tracking System
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/dashboard">🏠 Dashboard</a>
+
+        <a href="/add">➕ Add</a>
+
+        <a href="/display">📋 Components</a>
+
+        <a href="/logout">🚪 Logout</a>
+
+    </div>
+
+</div>
+
+<div class="search-container">
+
+    <h1>🔍 Search Aircraft Engine Component</h1>
+
+    <p class="search-text">
+        Search using <b>Component ID</b> or <b>Engine Number</b>
+    </p>
+
+    <form action="/search_result" method="POST">
+
+        <label>🆔 Component ID</label>
+
+        <input
+            type="text"
+            name="component_id"
+            placeholder="Enter Component ID">
+
+        <div class="or-text">OR</div>
+
+        <label>⚙ Engine Number</label>
+
+        <input
+            type="text"
+            name="engine_no"
+            placeholder="Enter Engine Number">
+
+        <input
+            type="submit"
+            value="🔍 Search Component">
+
+    </form>
+
+    <br>
+
+    <a href="/dashboard" class="back-btn">
+        ⬅ Back to Dashboard
+    </a>
+
+</div>
+
+<footer>
+
+
+</footer>
+
+</body>
+
+</html>

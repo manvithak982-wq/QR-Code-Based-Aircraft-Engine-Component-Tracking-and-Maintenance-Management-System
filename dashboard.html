@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title> Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        ✈️  Aircraft Engine Tracking System
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/dashboard">🏠 Home</a>
+
+        <a href="/display">📋 Components</a>
+
+        <a href="/search">🔍 Search</a>
+
+        <a href="/logout">🚪 Logout</a>
+
+    </div>
+
+</div>
+
+<div class="dashboard-container">
+
+    <h1>Aircraft Engine Component Tracking & Maintenance Management System</h1>
+
+    <p class="subtitle">
+        
+    </p>
+
+    <div class="cards">
+
+        <a href="/add" class="card">
+
+            <div class="icon">➕</div>
+
+            <h2>Add Component</h2>
+
+            <p>Add new aircraft engine components.</p>
+
+        </a>
+
+        <a href="/display" class="card">
+
+            <div class="icon">📋</div>
+
+            <h2>View Components</h2>
+
+            <p>View all engine components.</p>
+
+        </a>
+
+        <a href="/search" class="card">
+
+            <div class="icon">🔍</div>
+
+            <h2>Search</h2>
+
+            <p>Search using Component ID or Engine Number.</p>
+
+        </a>
+
+        <a href="/logout" class="card logout-card">
+
+            <div class="icon">🚪</div>
+
+            <h2>Logout</h2>
+
+            <p>Exit the application.</p>
+
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+
+   
+    Aircraft Engine Component Tracking & Maintenance Management System
+
+</footer>
+
+</body>
+
+</html>

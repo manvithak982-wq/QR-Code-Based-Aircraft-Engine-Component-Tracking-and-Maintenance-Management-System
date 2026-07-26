@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Component Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+
+<div class="navbar">
+
+    <div class="logo">
+
+        ✈  Aircraft Engine Tracking System
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/dashboard">🏠 Dashboard</a>
+
+        <a href="/display">📋 Components</a>
+
+        <a href="/search">🔍 Search</a>
+
+        <a href="/logout">🚪 Logout</a>
+
+    </div>
+
+</div>
+
+
+<div class="details-container">
+
+<h1>Aircraft Engine Component Details</h1>
+
+{% if component %}
+
+<div class="details-card">
+
+<table>
+
+<tr>
+
+<th>Component ID</th>
+
+<td>{{ component[0] }}</td>
+
+</tr>
+
+<tr>
+
+<th>Component Name</th>
+
+<td>{{ component[1] }}</td>
+
+</tr>
+
+<tr>
+
+<th>Engine Number</th>
+
+<td>{{ component[2] }}</td>
+
+</tr>
+
+<tr>
+
+<th>Aircraft Model</th>
+
+<td>{{ component[3] }}</td>
+
+</tr>
+
+<tr>
+
+<th>Installation Date</th>
+
+<td>{{ component[4] }}</td>
+
+</tr>
+
+<tr>
+
+<th>Maintenance Status</th>
+
+<td>
+
+{% if component[5]=="Operational" %}
+
+<span class="status-green">
+{{ component[5] }}
+</span>
+
+{% elif component[5]=="Under Maintenance" %}
+
+<span class="status-orange">
+{{ component[5] }}
+</span>
+
+{% else %}
+
+<span class="status-red">
+{{ component[5] }}
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>Next Service Date</th>
+
+<td>{{ component[6] }}</td>
+
+</tr>
+
+<tr>
+
+<th>Remarks</th>
+
+<td>{{ component[7] }}</td>
+
+</tr>
+
+</table>
+
+</div>
+
+{% else %}
+
+<div class="not-found">
+
+❌ Component Not Found
+
+</div>
+
+{% endif %}
+
+<br>
+
+<div class="button-group">
+
+<a href="/search" class="search-btn">
+
+🔍 Search Again
+
+</a>
+
+<a href="/dashboard" class="dashboard-btn">
+
+🏠 Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+<footer>
+
+ <br>
+
+Aircraft Engine Component Tracking & Maintenance Management System
+
+</footer>
+
+</body>
+
+</html>

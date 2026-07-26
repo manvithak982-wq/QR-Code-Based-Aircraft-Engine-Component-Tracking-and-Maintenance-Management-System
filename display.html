@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Aircraft Engine Components</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        ✈  Aircraft Engine Tracking System
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/dashboard">🏠 Dashboard</a>
+
+        <a href="/add">➕ Add Component</a>
+
+        <a href="/search">🔍 Search</a>
+
+        <a href="/logout">🚪 Logout</a>
+
+    </div>
+
+</div>
+
+
+<div class="table-container">
+
+<h1>Aircraft Engine Components</h1>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for message in messages %}
+
+<div class="success-msg">
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+
+<table>
+
+<tr>
+
+<th>Component ID</th>
+
+<th>Component Name</th>
+
+<th>Engine No</th>
+
+<th>Aircraft</th>
+
+<th>Installation</th>
+
+<th>Status</th>
+
+<th>Next Service</th>
+
+<th>QR</th>
+
+<th>Edit</th>
+
+<th>Delete</th>
+
+</tr>
+
+{% for row in components %}
+
+<tr>
+
+<td>{{ row[0] }}</td>
+
+<td>{{ row[1] }}</td>
+
+<td>{{ row[2] }}</td>
+
+<td>{{ row[3] }}</td>
+
+<td>{{ row[4] }}</td>
+
+<td>
+
+{% if row[5]=="Operational" %}
+
+<span class="status-green">
+
+{{ row[5] }}
+
+</span>
+
+{% elif row[5]=="Under Maintenance" %}
+
+<span class="status-orange">
+
+{{ row[5] }}
+
+</span>
+
+{% else %}
+
+<span class="status-red">
+
+{{ row[5] }}
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>{{ row[6] }}</td>
+
+<td>
+
+<img src="{{ url_for('static', filename='qr_codes/' + row[0] + '.png') }}"
+width="90">
+
+<br><br>
+
+<a class="download-btn"
+
+href="{{ url_for('static', filename='qr_codes/' + row[0] + '.png') }}"
+
+download>
+
+Download
+
+</a>
+
+</td>
+
+<td>
+
+<a class="edit-btn"
+
+href="/edit/{{ row[0] }}">
+
+✏ Edit
+
+</a>
+
+</td>
+
+<td>
+
+<a class="delete-btn"
+
+href="/delete/{{ row[0] }}"
+
+onclick="return confirm('Delete this component?')">
+
+🗑 Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/add" class="main-btn">
+
+➕ Add New Component
+
+</a>
+
+</div>
+
+<footer>
+
+
+</footer>
+
+</body>
+
+</html>

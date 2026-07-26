@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>HAL Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="login-page">
+
+<div class="login-container">
+
+    <div class="login-header">
+
+        <h1></h1>
+
+        <h2>
+            Aircraft Engine Component Tracking <br>
+            & Maintenance Management System
+        </h2>
+
+    </div>
+
+    <div class="login-card">
+
+        <h3>🔐 User Login</h3>
+
+        <form action="/login" method="POST">
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter Username"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter Password"
+                required
+            >
+
+            <label>Designation</label>
+
+            <select name="designation" required>
+
+                <option value="">Select Designation</option>
+
+                <option>Administrator</option>
+
+                <option>Maintenance Engineer</option>
+
+                <option>Quality Inspector</option>
+
+                <option>Technician</option>
+
+            </select>
+
+            <input type="submit" value="LOGIN">
+
+        </form>
+
+        {% if error %}
+
+        <p class="error">{{ error }}</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<footer>
+
+
+</footer>
+
+</body>
+
+</html>
